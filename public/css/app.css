@@ -1,0 +1,64 @@
+/* Ingenio Magdalena palette and form styles */
+:root{
+  /* Ingenio Magdalena brand colors provided by user */
+  --im-green: #008000;    /* R:0 G:128 B:0 */
+  --im-white: #ffffff;    /* R:255 G:255 B:255 */
+  --im-brown: #A0522D;    /* R:160 G:82 B:45 */
+  --im-soft: #fbfdfb;     /* very light background */
+  --im-muted: #6b6b6b;    /* muted text */
+}
+
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg,var(--im-soft),var(--im-white));
+  color:#111;
+  margin:0;
+  padding:0;
+}
+
+.auth-wrap{
+  max-width:420px;
+  margin:6vh auto;
+  background:#fff;
+  border-radius:10px;
+  box-shadow:0 8px 30px rgba(11,74,43,0.08);
+  padding:28px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:8px;
+}
+.brand .logo{
+  width:56px;height:56px;border-radius:8px;background:var(--im-green);
+  box-shadow:0 3px 0 rgba(0,0,0,0.06) inset;
+}
+.brand .title{font-weight:700;color:var(--im-green);font-size:1.15rem}
+
+h1{font-size:1.25rem;margin:8px 0 18px;color:var(--im-dark)}
+
+label{display:block;font-size:0.9rem;color:var(--im-muted);margin-bottom:6px}
+input[type="email"],input[type="password"]{
+  width:100%;padding:10px 12px;border:1px solid #e6e6e6;border-radius:8px;font-size:0.98rem;
+  box-sizing:border-box;margin-bottom:12px;background:#fbfbfb;
+}
+
+.form-row{margin-bottom:12px}
+.form-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+
+.btn{
+  background:var(--im-green);color:var(--im-white);padding:10px 14px;border-radius:8px;border:none;cursor:pointer;font-weight:600;
+}
+.btn.secondary{background:var(--im-white);color:var(--im-brown);border:1px solid var(--im-brown)}
+
+.links{margin-top:14px;font-size:0.9rem}
+.links a{color:var(--im-dark);text-decoration:none}
+
+.notice{padding:10px;border-radius:8px;background:#f3fff3;border:1px solid #e0f6e0;color:var(--im-green);margin-bottom:12px}
+.error{padding:10px;border-radius:8px;background:#fff7f6;border:1px solid #f5d6d3;color:var(--im-brown);margin-bottom:12px}
+
+@media (max-width:480px){
+  .auth-wrap{margin:4vh 16px;padding:18px}
+}
