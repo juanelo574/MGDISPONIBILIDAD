@@ -1,0 +1,100 @@
+﻿@model IEnumerable<Disponibilidad.Models.Tractor>
+
+@{
+    ViewData["Title"] = "Listado de Tractores";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+
+    @if (TempData["Exito"] != null)
+    {
+        <div id="exitoAlert" class="alert alert-success" role="alert">@TempData["Exito"]</div>
+    }
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input id="codigoBuscar" type="text" class="form-control" placeholder="Buscar por código..." />
+            </div>
+        </div>
+
+        <div class="col-md-6 text-end">
+            <a asp-action="Crear" class="btn btn-primary">
+                <i class="bi bi-plus-lg"></i> Crear Tractor
+            </a>
+        </div>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Marca</th>
+                <th>Serie</th>
+                <th>Foto</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tablaCuerpo">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var t in Model)
+                {
+                    <tr>
+                        <td>@t.Codigo</td>
+                        <td>@t.Marca</td>  <!-- CORREGIDO -->
+                        <td>@t.Serie</td>  <!-- CORREGIDO -->
+                        <td>
+                            @if (!string.IsNullOrEmpty(t.Foto))
+                            {
+                                <img src="~/Imagenes/@t.Foto" alt="Foto" width="80" class="img-thumbnail" />
+                            }
+                        </td>
+                        <td>@(t.Estado ? "Activo" : "Inactivo")</td>
+                        <td>
+                            <a asp-action="Editar" asp-route-id="@t.TractorId" class="btn btn-sm btn-secondary">Editar</a>
+                            <a asp-action="Detalles" asp-route-id="@t.TractorId" class="btn btn-sm btn-info">Detalles</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">No hay tractores registrados.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="~/js/BuscadorTractor.js"></script>
+
+    <script>
+        (function () {
+            const input = document.getElementById('codigoBuscar');
+            input?.addEventListener('input', function () {
+                buscarPorCodigo(this.value);
+            });
+
+            const alertEl = document.getElementById('exitoAlert');
+            if (alertEl) {
+                const visibleMs = 10000;
+                const fadeMs = 600;
+                setTimeout(function () {
+                    alertEl.style.transition = 'opacity ' + fadeMs + 'ms ease';
+                    alertEl.style.opacity = '0';
+                    setTimeout(function () {
+                        if (alertEl && alertEl.parentNode) {
+                            alertEl.parentNode.removeChild(alertEl);
+                        }
+                    }, fadeMs + 50);
+                }, visibleMs);
+            }
+        })();
+    </script>
+}

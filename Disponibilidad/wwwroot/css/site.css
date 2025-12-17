@@ -1,0 +1,109 @@
+/* Estilos básicos */
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+    background-color:mediumaquamarine
+}
+
+body {
+    padding-top: 60px; /* Espacio para navbar fijo */
+    margin-bottom: 60px; /* Espacio para footer */
+    
+}
+
+/* Navbar fijo */
+.navbar {
+    height: 60px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.1);
+}
+
+/* Contenedor principal */
+.main-container {
+    min-height: calc(100vh - 120px); /* Altura total menos navbar y footer */
+    padding-top: 20px;
+}
+
+/* Sidebar vertical */
+.sidebar {
+    background-color: #f8f9fa;
+    border-right: 1px solid #dee2e6;
+    min-height: calc(100vh - 120px);
+    padding: 20px 15px;
+}
+
+    /* Acordeón del sidebar */
+    .sidebar .accordion-item {
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .sidebar .accordion-button {
+        background-color: #e9ecef;
+        color: #495057;
+        padding: 10px 15px;
+    }
+
+        .sidebar .accordion-button:not(.collapsed) {
+            background-color: #007bff;
+            color: white;
+        }
+
+    .sidebar .accordion-body {
+        padding: 10px;
+        background-color: white;
+    }
+
+    /* Navegación dentro del acordeón */
+    .sidebar .nav {
+        flex-direction: column;
+    }
+
+    .sidebar .nav-item {
+        margin-bottom: 5px;
+    }
+
+    .sidebar .nav-link {
+        color: #495057;
+        padding: 8px 10px;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+    }
+
+        .sidebar .nav-link:hover {
+            background-color: #e9ecef;
+            color: #007bff;
+            text-decoration: none;
+        }
+
+/* Contenido principal */
+.main-content {
+    padding: 20px;
+    background-color: white;
+    min-height: calc(100vh - 120px);
+}
+
+/* Footer */
+.footer {
+    background-color: white;
+    border-top: 1px solid #dee2e6;
+    padding: 20px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        border-right: none;
+        border-bottom: 1px solid #dee2e6;
+        min-height: auto;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+}

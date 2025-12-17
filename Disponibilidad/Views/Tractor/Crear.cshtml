@@ -1,0 +1,116 @@
+﻿@model Disponibilidad.Models.Tractor
+
+@{
+    ViewData["Title"] = "Crear Tractor";
+}
+
+<div class="container mt-4">
+    <h2>@ViewData["Title"]</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-6">
+            <form asp-action="Crear" method="post" enctype="multipart/form-data">
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label asp-for="Codigo" class="form-label">Código *</label>
+                    <input asp-for="Codigo" class="form-control" />
+                    <span asp-validation-for="Codigo" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Marca" class="form-label">Marca *</label>
+                    <select asp-for="Marca" class="form-select">
+                        <option value="">-- Seleccione una marca --</option>
+                        <option value="Case">Case</option>
+                        <option value="Mase Ferguson">Mase Ferguson</option>
+                        <option value="John Deere">John Deere</option>
+                        <option value="Fendt">Fendt</option>
+                        <option value="Caterpillar">Caterpillar</option>
+                        <option value="New Holland">New Holland</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    <span asp-validation-for="Marca" class="text-danger"></span>
+
+                    <div class="mt-2" id="otraMarcaContainer" style="display: none;">
+                        <label class="form-label">Especificar otra marca</label>
+                        <input type="text" name="OtraMarca" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Serie" class="form-label">Serie *</label>
+                    <input asp-for="Serie" class="form-control" />
+                    <span asp-validation-for="Serie" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Foto" class="form-label">Foto del Tractor</label>
+                    <input type="file" name="ArchivoFoto" class="form-control" accept=".jpg,.jpeg,.png,.gif" />
+                    <div class="form-text">
+                        Formatos permitidos: JPG, JPEG, PNG, GIF. Tamaño máximo: 2 MB
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model?.Foto))
+                    {
+                        <div class="mt-2">
+                            <img src="~/Imagenes/@Model.Foto" alt="Foto actual" class="img-thumbnail" width="150" />
+                        </div>
+                    }
+                    <span class="text-danger">@Html.ValidationMessage("fotografia")</span>
+                </div>
+
+               
+
+                <div class="d-grid gap-2 d-md-flex">
+                    <button type="submit" class="btn btn-primary me-md-2">
+                        <i class="bi bi-save"></i> Guardar
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const marcaSelect = document.querySelector('select[name="Marca"]');
+            const otraMarcaContainer = document.getElementById('otraMarcaContainer');
+
+            function toggleOtraMarca() {
+                if (marcaSelect.value === 'Otro') { 
+                    otraMarcaContainer.style.display = 'block';
+                } else {
+                    otraMarcaContainer.style.display = 'none';
+                }
+            }
+
+            marcaSelect.addEventListener('change', toggleOtraMarca);
+            toggleOtraMarca(); 
+
+            
+            document.querySelector('input[name="ArchivoFoto"]')?.addEventListener('change', function (e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const maxSize = 2 * 1024 * 1024;
+                    if (file.size > maxSize) {
+                        alert('El archivo es demasiado grande. El tamaño máximo es 2 MB.');
+                        e.target.value = '';
+                    }
+
+                    const allowedExtensions = /(\.jpg|\.jpeg|\.png|\.gif)$/i;
+                    if (!allowedExtensions.exec(file.name)) {
+                        alert('Formato no válido. Use: JPG, JPEG, PNG o GIF.');
+                        e.target.value = '';
+                    }
+                }
+            });
+        });
+    </script>
+}
